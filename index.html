@@ -929,7 +929,7 @@ window.__APP=function(){
 const mem={};
 const store={get(k,d){try{const v=localStorage.getItem('s7_'+k);return v?JSON.parse(v):(mem[k]??d)}catch(e){return mem[k]??d}},set(k,v){mem[k]=v;try{localStorage.setItem('s7_'+k,JSON.stringify(v))}catch(e){}}};
 const _sg=store.get,_ss=store.set;store.get=(k,d)=>{const v=_sg(k,d);SYNC.bind(k,v);return v};store.set=(k,v)=>{_ss(k,v);SYNC.push(k,v)};
-const CLASSES=['7А','7Б','7В','7Г','7Д','7Е','7Ж','7З','7И','7К','Өөр анги'];
+const CLASSES=['7А','7Б','7В','7Г','7Д','7Е','7Ё','7Ж','7З','7И','7К','Өөр анги'];
 const GRPS=[1,2];
 const cOf=k=>String(k||'').split('/')[0];
 const gOf=k=>+(String(k||'').split('/')[1]||0);
@@ -982,6 +982,7 @@ if(!users){users={};store.set('users',users)}
 let exams=store.get('exams',{}),wsGrade=store.get('wsGrade',{});
 let opened=store.get('opened',null);if(!opened){opened={};store.set('opened',opened)}
 let teachers=store.get('teachers',null);if(!teachers){teachers={bagsh:{name:'Б.Батцэцэг',pw:hash('1234'),admin:true,classes:CLASSES},oigonzaya:{name:'О.Ойгонзаяа',pw:hash('1234'),classes:CLASSES},zulbadam:{name:'Т.Зулбадам',pw:hash('1234'),classes:CLASSES}};store.set('teachers',teachers)}
+(()=>{const E=CLASSES.find(c=>/Ё$/.test(c)),old=CLASSES.filter(c=>c!==E&&c!=='Өөр анги');let ch=0;Object.values(teachers||{}).forEach(t=>{const cl=t&&t.classes;if(E&&Array.isArray(cl)&&!cl.includes(E)&&old.every(c=>cl.includes(c))){const i=cl.indexOf(old[5]);cl.splice(i+1,0,E);ch=1}});if(ch)store.set('teachers',teachers)})();
 let me=store.get('me',null),tlogin=store.get('tlogin',null),testFrom=store.get('testFrom',null);
 const save=()=>{store.set('users',users);store.set('exams',exams);store.set('teachers',teachers);store.set('wsGrade',wsGrade);store.set('opened',opened)};
 const user=()=>me&&users[me];const teacher=()=>tlogin&&teachers[tlogin];
